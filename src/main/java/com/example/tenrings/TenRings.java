@@ -16,6 +16,9 @@ public class TenRings {
     public static final RegistryObject<Item> RINGS =
             ITEMS.register("ten_rings", () -> new RingsItem(new Item.Properties().stacksTo(1).fireResistant()));
 
+    public static final RegistryObject<Item> GOLD_RING =
+            ITEMS.register("gold_ring", () -> new Item(new Item.Properties()));
+
     public TenRings() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);

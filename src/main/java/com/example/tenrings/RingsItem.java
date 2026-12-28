@@ -22,6 +22,22 @@ public class RingsItem extends Item {
     }
 
     @Override
+    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
+        if (!(level instanceof ServerLevel world) || !(entity instanceof Player player)) return;
+        if (!selected && player.getOffhandItem() != stack) return;
+        if (player.tickCount % 5 != 0 || stack.getOrCreateTag().getInt("mode") != 2) return;
+        if (!player.hasEffect(MobEffects.DAMAGE_RESISTANCE)) return;
+        for (int lat = 0; lat < 4; lat++) {
+            double h = lat * Math.PI / 8;
+            for (int i = 0; i < 16; i++) {
+                double a = i * Math.PI / 8;
+                world.sendParticles(ParticleTypes.END_ROD, player.getX() + Math.cos(a) * Math.cos(h) * 2.2,
+                        player.getY() + Math.sin(h) * 2.4, player.getZ() + Math.sin(a) * Math.cos(h) * 2.2, 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
+    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.success(stack);
