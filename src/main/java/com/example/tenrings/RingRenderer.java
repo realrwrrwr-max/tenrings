@@ -24,6 +24,7 @@ public class RingRenderer {
         float time = player.tickCount + event.getPartialTick();
         ItemStack held = player.getMainHandItem().is(TenRings.RINGS.get()) ? player.getMainHandItem() : player.getOffhandItem();
         int mode = held.getOrCreateTag().getInt("mode");
+        if (mode != 2 && mode != 4) return;
         float body = (float) Math.toRadians(player.yBodyRot);
         for (int i = 0; i < 10; i++) {
             float a = time * (mode == 2 ? 0.25F : 0.08F) + i * (float) Math.PI / 5;
